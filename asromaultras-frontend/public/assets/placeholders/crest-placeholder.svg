@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <path d="M400 80c140 84 232 109 232 109v277c0 195-125 336-232 425C293 802 168 661 168 466V189s92-25 232-109Z" fill="#4e0f18" stroke="#e3c97a" stroke-width="24"/>
+  <path d="M240 280h320v106H240Zm0 174h320v106H240Zm0 174h320v106H240Z" fill="#e3c97a" fill-opacity="0.2"/>
+  <text x="400" y="238" text-anchor="middle" fill="#f3ebd7" font-size="48" font-family="Segoe UI, Arial, sans-serif">Placeholder</text>
+  <text x="400" y="540" text-anchor="middle" fill="#e3c97a" font-size="34" font-family="Segoe UI, Arial, sans-serif">Logo non proprietario</text>
+</svg>

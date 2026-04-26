@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a0b0f"/>
+      <stop offset="100%" stop-color="#681722"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="960" cy="160" r="120" fill="#c7a24a" fill-opacity="0.18"/>
+  <path d="M0 610c180-70 290-70 470 0s290 70 730-25v215H0Z" fill="#1f070a"/>
+  <path d="M0 690c150-45 270-45 410 0s285 45 790-20v130H0Z" fill="#120407"/>
+  <rect x="170" y="350" width="860" height="170" rx="16" fill="#f3ebd7" fill-opacity="0.08" stroke="#e3c97a" stroke-opacity="0.2"/>
+  <text x="600" y="410" text-anchor="middle" fill="#f3ebd7" font-size="44" font-family="Segoe UI, Arial, sans-serif">Placeholder Hero</text>
+  <text x="600" y="468" text-anchor="middle" fill="#e3c97a" font-size="24" font-family="Segoe UI, Arial, sans-serif">Sostituisci con uno scatto originale tuo</text>
+</svg>

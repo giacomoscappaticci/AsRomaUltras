@@ -1,0 +1,67 @@
+<mat-sidenav-container class="shell-container">
+  <mat-sidenav #drawer [mode]="isHandset() ? 'over' : 'side'" [opened]="!isHandset()" class="shell-sidenav">
+    <div class="brand-panel" *ngIf="siteConfig$ | async as siteConfig">
+      <img [src]="siteConfig.headerImageUrl" alt="Placeholder hero" class="brand-art" />
+      <div>
+        <div class="eyebrow">AS Roma Ultras Archive</div>
+        <h1>{{ siteConfig.siteTitle }}</h1>
+        <p>{{ siteConfig.siteTagline }}</p>
+      </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <mat-nav-list *ngIf="navigation$ | async as navigation">
+      <a
+        mat-list-item
+        *ngFor="let item of navigation.items"
+        [routerLink]="item.route"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+        (click)="isHandset() ? drawer.close() : null">
+        <span matListItemTitle>{{ item.label }}</span>
+        <span matListItemLine>{{ item.description }}</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="shell-content">
+    <mat-toolbar class="topbar">
+      <button mat-icon-button type="button" *ngIf="isHandset()" (click)="drawer.toggle()" aria-label="Apri menu di navigazione">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <a routerLink="/" class="toolbar-title">AS Roma Ultras Archive</a>
+
+      <nav class="toolbar-nav" *ngIf="navigation$ | async as navigation">
+        <a
+          *ngFor="let item of navigation.items | slice:0:6"
+          mat-button
+          [routerLink]="item.route"
+          routerLinkActive="active-toolbar-link"
+          [routerLinkActiveOptions]="{ exact: item.route === '/' }">
+          {{ item.label }}
+        </a>
+      </nav>
+    </mat-toolbar>
+
+    <div class="content-wrap">
+      <router-outlet></router-outlet>
+    </div>
+
+    <footer class="app-footer">
+      <div>
+        <div class="eyebrow">Sviluppo</div>
+        <p>Angular standalone + Angular Material + ASP.NET Core .NET 10 + EF Core.</p>
+      </div>
+      <div>
+        <div class="eyebrow">Persistenza</div>
+        <p>SQLite in sviluppo, PostgreSQL predisposto per la produzione.</p>
+      </div>
+      <div>
+        <div class="eyebrow">Anno</div>
+        <p>{{ currentYear }}</p>
+      </div>
+    </footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AsRomaUltras.Api/AsRomaUltras.Api.csproj" />
+    <Project Path="src/AsRomaUltras.Application/AsRomaUltras.Application.csproj" />
+    <Project Path="src/AsRomaUltras.Domain/AsRomaUltras.Domain.csproj" />
+    <Project Path="src/AsRomaUltras.Infrastructure/AsRomaUltras.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AsRomaUltras.Api.Tests/AsRomaUltras.Api.Tests.csproj" />
+  </Folder>
+</Solution>

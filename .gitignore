@@ -1,0 +1,21 @@
+# Visual Studio
+.vs/
+
+# .NET
+**/bin/
+**/obj/
+
+# EF Core local database
+src/AsRomaUltras.Api/App_Data/
+
+# Angular / Node
+asromaultras-frontend/node_modules/
+asromaultras-frontend/dist/
+
+# Logs
+*.log
+*.err
+
+# OS
+Thumbs.db
+Desktop.ini

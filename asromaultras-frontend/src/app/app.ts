@@ -1,0 +1,46 @@
+import { AsyncPipe, NgFor, NgIf, SlicePipe } from '@angular/common';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map, shareReplay } from 'rxjs';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatListModule } from '@angular/material/list';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { SiteApiService } from './core/services/site-api.service';
+
+@Component({
+  selector: 'app-root',
+  imports: [
+    AsyncPipe,
+    NgFor,
+    NgIf,
+    SlicePipe,
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+    MatButtonModule,
+    MatDividerModule,
+    MatIconModule,
+    MatListModule,
+    MatSidenavModule,
+    MatToolbarModule
+  ],
+  templateUrl: './app.html',
+  styleUrl: './app.scss'
+})
+export class App {
+  private readonly siteApi = inject(SiteApiService);
+  private readonly breakpointObserver = inject(BreakpointObserver);
+
+  protected readonly siteConfig$ = this.siteApi.getSiteConfig().pipe(shareReplay(1));
+  protected readonly navigation$ = this.siteApi.getNavigationMenu('main').pipe(shareReplay(1));
+  protected readonly isHandset = toSignal(
+    this.breakpointObserver.observe('(max-width: 960px)').pipe(map((state) => state.matches)),
+    { initialValue: false }
+  );
+  protected readonly currentYear = new Date().getFullYear();
+}

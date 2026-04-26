@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#681722"/>
+  <rect x="90" y="90" width="1020" height="720" rx="30" fill="#4e0f18" stroke="#e3c97a" stroke-opacity="0.32"/>
+  <circle cx="920" cy="280" r="84" fill="#c7a24a" fill-opacity="0.16"/>
+  <path d="M170 650l180-180 120 110 180-210 170 150 120-95 120 225H170Z" fill="#2a0b0f"/>
+  <text x="600" y="760" text-anchor="middle" fill="#f3ebd7" font-size="36" font-family="Segoe UI, Arial, sans-serif">Placeholder Gallery</text>
+</svg>
