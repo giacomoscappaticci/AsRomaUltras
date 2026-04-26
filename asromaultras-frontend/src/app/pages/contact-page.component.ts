@@ -22,7 +22,7 @@ import { SiteApiService } from '../core/services/site-api.service';
   ],
   template: `
     <section class="hero-card">
-      <div class="eyebrow">Scrivetemi</div>
+      <div class="eyebrow">Scrivetiemi</div>
       <h1>Contatti</h1>
       <p class="lead">Il form salva dati mock nel database di sviluppo e mostra il punto esatto in cui innestare API reali.</p>
     </section>
