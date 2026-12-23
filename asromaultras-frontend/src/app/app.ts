@@ -1,6 +1,6 @@
 import { AsyncPipe, NgFor, NgIf, SlicePipe } from '@angular/common';
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map, shareReplay } from 'rxjs';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -27,10 +27,11 @@ import { SiteApiService } from './core/services/site-api.service';
     MatIconModule,
     MatListModule,
     MatSidenavModule,
-    MatToolbarModule
+    MatToolbarModule,
   ],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './app.scss',
 })
 export class App {
   private readonly siteApi = inject(SiteApiService);
@@ -40,7 +41,7 @@ export class App {
   protected readonly navigation$ = this.siteApi.getNavigationMenu('main').pipe(shareReplay(1));
   protected readonly isHandset = toSignal(
     this.breakpointObserver.observe('(max-width: 960px)').pipe(map((state) => state.matches)),
-    { initialValue: false }
+    { initialValue: false },
   );
   protected readonly currentYear = new Date().getFullYear();
 }

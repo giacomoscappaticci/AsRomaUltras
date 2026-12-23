@@ -1,5 +1,5 @@
 import { AsyncPipe, DatePipe, NgFor, NgIf } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -9,7 +9,17 @@ import { SiteApiService } from '../core/services/site-api.service';
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [AsyncPipe, DatePipe, NgFor, NgIf, RouterLink, MatButtonModule, MatCardModule, MatChipsModule],
+  imports: [
+    AsyncPipe,
+    DatePipe,
+    NgFor,
+    NgIf,
+    RouterLink,
+    MatButtonModule,
+    MatCardModule,
+    MatChipsModule,
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ng-container *ngIf="page$ | async as page">
       <section class="hero-card hero-grid">
@@ -76,7 +86,11 @@ import { SiteApiService } from '../core/services/site-api.service';
         </div>
 
         <div class="stack-list">
-          <a class="list-link-card" *ngFor="let gallery of (galleries$ | async)?.slice(0, 3)" [routerLink]="['/fotografie', gallery.slug]">
+          <a
+            class="list-link-card"
+            *ngFor="let gallery of (galleries$ | async)?.slice(0, 3)"
+            [routerLink]="['/fotografie', gallery.slug]"
+          >
             <img [src]="gallery.coverImageUrl" alt="Placeholder galleria" />
             <div>
               <h3>{{ gallery.title }}</h3>
@@ -93,18 +107,24 @@ import { SiteApiService } from '../core/services/site-api.service';
         </div>
 
         <div class="stack-list">
-          <a class="list-link-card" *ngFor="let match of (matches$ | async)?.slice(0, 3)" [routerLink]="['/partite-memorabili', match.slug]">
+          <a
+            class="list-link-card"
+            *ngFor="let match of (matches$ | async)?.slice(0, 3)"
+            [routerLink]="['/partite-memorabili', match.slug]"
+          >
             <img [src]="match.coverImageUrl" alt="Placeholder partita" />
             <div>
               <h3>{{ match.title }}</h3>
               <p>{{ match.summary }}</p>
-              <span class="meta-line">{{ match.scoreline }} · {{ match.matchDate | date: 'longDate' }}</span>
+              <span class="meta-line"
+                >{{ match.scoreline }} · {{ match.matchDate | date: 'longDate' }}</span
+              >
             </div>
           </a>
         </div>
       </div>
     </section>
-  `
+  `,
 })
 export class HomePageComponent {
   private readonly siteApi = inject(SiteApiService);
