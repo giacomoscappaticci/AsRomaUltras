@@ -13,7 +13,7 @@ import { UpdateDetailPageComponent } from './pages/update-detail-page.component'
 import { UpdatesPageComponent } from './pages/updates-page.component';
 
 export const routes: Routes = [
-  { path: '', component: HomePageComponent, title: 'AS Roma Ultras Archive' },
+  { path: '', component: HomePageComponent, title: 'AS Roma Ultras' },
   { path: 'premessa', component: ContentPageComponent, data: { slug: 'premessa' }, title: 'Premessa' },
   { path: 'storia-roma', component: ContentPageComponent, data: { slug: 'storia-roma' }, title: 'Storia della Roma' },
   { path: 'stagione-corrente', component: ContentPageComponent, data: { slug: 'stagione-corrente' }, title: 'Stagione corrente' },

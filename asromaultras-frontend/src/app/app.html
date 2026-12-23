@@ -3,7 +3,6 @@
     <div class="brand-panel" *ngIf="siteConfig$ | async as siteConfig">
       <img [src]="siteConfig.headerImageUrl" alt="Placeholder hero" class="brand-art" />
       <div>
-        <div class="eyebrow">AS Roma Ultras Archive</div>
         <h1>{{ siteConfig.siteTitle }}</h1>
         <p>{{ siteConfig.siteTagline }}</p>
       </div>
@@ -31,7 +30,7 @@
         <mat-icon>menu</mat-icon>
       </button>
 
-      <a routerLink="/" class="toolbar-title">AS Roma Ultras Archive</a>
+      <a routerLink="/" class="toolbar-title">AS Roma Ultras</a>
 
       <nav class="toolbar-nav" *ngIf="navigation$ | async as navigation">
         <a
@@ -51,16 +50,15 @@
 
     <footer class="app-footer">
       <div>
-        <div class="eyebrow">Sviluppo</div>
-        <p>Angular standalone + Angular Material + ASP.NET Core .NET 10 + EF Core.</p>
+        <div class="eyebrow">CONTATTI?</div>
+        <p>pippo@pluto.com </p>
       </div>
       <div>
-        <div class="eyebrow">Persistenza</div>
-        <p>SQLite in sviluppo, PostgreSQL predisposto per la produzione.</p>
+        <div class="eyebrow">CREDITI?</div>
+        <p>Lorenzo Contucci e Matrix</p>
       </div>
       <div>
-        <div class="eyebrow">Anno</div>
-        <p>{{ currentYear }}</p>
+        <div class="eyebrow">2026 - Anno {{ currentYear }}</div>
       </div>
     </footer>
   </mat-sidenav-content>
