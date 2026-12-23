@@ -1,5 +1,5 @@
 import { AsyncPipe, DatePipe, NgFor } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -19,13 +19,16 @@ import { SiteApiService } from '../core/services/site-api.service';
     MatButtonModule,
     MatCardModule,
     MatFormFieldModule,
-    MatInputModule
+    MatInputModule,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section class="hero-card">
       <div class="eyebrow">Libro degli ospiti</div>
       <h1>Guestbook</h1>
-      <p class="lead">Sezione interattiva minima ma persistita: inserimento, refresh e lettura dal backend mock.</p>
+      <p class="lead">
+        Sezione interattiva minima ma persistita: inserimento, refresh e lettura dal backend mock.
+      </p>
     </section>
 
     <section class="split-grid">
@@ -45,7 +48,9 @@ import { SiteApiService } from '../core/services/site-api.service';
               <textarea matInput rows="5" formControlName="message"></textarea>
             </mat-form-field>
 
-            <button mat-flat-button type="submit" [disabled]="form.invalid">Pubblica messaggio mock</button>
+            <button mat-flat-button type="submit" [disabled]="form.invalid">
+              Pubblica messaggio mock
+            </button>
           </form>
         </mat-card-content>
       </mat-card>
@@ -62,7 +67,7 @@ import { SiteApiService } from '../core/services/site-api.service';
         </mat-card>
       </div>
     </section>
-  `
+  `,
 })
 export class GuestbookPageComponent {
   private readonly formBuilder = inject(FormBuilder);
@@ -71,9 +76,11 @@ export class GuestbookPageComponent {
 
   protected readonly form = this.formBuilder.nonNullable.group({
     displayName: ['', Validators.required],
-    message: ['', Validators.required]
+    message: ['', Validators.required],
   });
-  protected readonly entries$ = this.refresh$.pipe(switchMap(() => this.siteApi.getGuestbookEntries()));
+  protected readonly entries$ = this.refresh$.pipe(
+    switchMap(() => this.siteApi.getGuestbookEntries()),
+  );
 
   protected submit(): void {
     if (this.form.invalid) {
