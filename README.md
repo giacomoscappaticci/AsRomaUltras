@@ -1,6 +1,6 @@
 # AsRomaUltras
 
-Scaffold full-stack ispirato alla struttura navigabile di `asromaultras.org`, ricostruito con Angular standalone, Angular Material e ASP.NET Core .NET 10.
+Scaffold full-stack ispirato alla struttura navigabile di `asromaultras.org`, ricostruito con Angular 22.3.4 standalone, Angular Material 22.3.5 e ASP.NET Core .NET 10.
 
 ## Struttura progetto
 
@@ -29,16 +29,18 @@ dotnet run
 
 URL sviluppo previsti:
 
-- `http://localhost:5099`
+- `http://localhost:5199`
 - `https://localhost:7299`
 
 ### Frontend
+
+Requisiti: Node.js `^22.22.3 || ^24.15.0 || ^26.0.0` e npm. Il frontend usa Angular CLI 22.3.2 e TypeScript 6.0.3. Dettagli e comandi di verifica nel [README del frontend](asromaultras-frontend/README.md).
 
 Da terminale:
 
 ```powershell
 cd C:\Progetti_Test\AsRomaUltras\asromaultras-frontend
-npm install
+npm ci
 npm start
 ```
 
@@ -46,7 +48,7 @@ Il frontend parte su:
 
 - `http://localhost:4200`
 
-Le chiamate `/api/*` vengono proxate verso `http://localhost:5099` tramite [proxy.conf.json](C:/Progetti_Test/AsRomaUltras/asromaultras-frontend/proxy.conf.json).
+Le chiamate `/api/*` vengono proxate verso `http://localhost:5199` tramite [proxy.conf.json](C:/Progetti_Test/AsRomaUltras/asromaultras-frontend/proxy.conf.json).
 
 ## Avvio tramite Visual Studio
 

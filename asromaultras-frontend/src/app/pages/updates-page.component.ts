@@ -1,5 +1,5 @@
 import { AsyncPipe, DatePipe, NgFor } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { SiteApiService } from '../core/services/site-api.service';
@@ -8,11 +8,15 @@ import { SiteApiService } from '../core/services/site-api.service';
   selector: 'app-updates-page',
   standalone: true,
   imports: [AsyncPipe, DatePipe, NgFor, RouterLink, MatCardModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section class="hero-card">
       <div class="eyebrow">Ultime novita del sito</div>
       <h1>Aggiornamenti</h1>
-      <p class="lead">Feed cronologico mock persistito, utile per testare lista, dettaglio e navigazione editoriale.</p>
+      <p class="lead">
+        Feed cronologico mock persistito, utile per testare lista, dettaglio e navigazione
+        editoriale.
+      </p>
     </section>
 
     <section class="stack-grid">
@@ -29,7 +33,7 @@ import { SiteApiService } from '../core/services/site-api.service';
         </mat-card-actions>
       </mat-card>
     </section>
-  `
+  `,
 })
 export class UpdatesPageComponent {
   private readonly siteApi = inject(SiteApiService);

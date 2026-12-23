@@ -1,5 +1,5 @@
 import { AsyncPipe, NgIf } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -18,13 +18,17 @@ import { SiteApiService } from '../core/services/site-api.service';
     MatButtonModule,
     MatCardModule,
     MatFormFieldModule,
-    MatInputModule
+    MatInputModule,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section class="hero-card">
       <div class="eyebrow">Scrivetiemi</div>
       <h1>Contatti</h1>
-      <p class="lead">Il form salva dati mock nel database di sviluppo e mostra il punto esatto in cui innestare API reali.</p>
+      <p class="lead">
+        Il form salva dati mock nel database di sviluppo e mostra il punto esatto in cui innestare
+        API reali.
+      </p>
     </section>
 
     <section class="split-grid">
@@ -66,13 +70,15 @@ import { SiteApiService } from '../core/services/site-api.service';
               <textarea matInput rows="6" formControlName="message"></textarea>
             </mat-form-field>
 
-            <button mat-flat-button type="submit" [disabled]="form.invalid">Invia messaggio mock</button>
+            <button mat-flat-button type="submit" [disabled]="form.invalid">
+              Invia messaggio mock
+            </button>
             <p class="success-copy" *ngIf="submissionMessage">{{ submissionMessage }}</p>
           </form>
         </mat-card-content>
       </mat-card>
     </section>
-  `
+  `,
 })
 export class ContactPageComponent {
   private readonly formBuilder = inject(FormBuilder);
@@ -83,7 +89,7 @@ export class ContactPageComponent {
     name: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     subject: ['', Validators.required],
-    message: ['', Validators.required]
+    message: ['', Validators.required],
   });
   protected submissionMessage = '';
 
@@ -99,7 +105,7 @@ export class ContactPageComponent {
         tap((result) => {
           this.submissionMessage = `${result.message} (${new Date(result.createdAtUtc).toLocaleString('it-IT')})`;
           this.form.reset();
-        })
+        }),
       )
       .subscribe();
   }

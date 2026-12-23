@@ -1,5 +1,5 @@
 import { AsyncPipe, NgFor, NgIf } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { map, switchMap } from 'rxjs';
@@ -10,6 +10,7 @@ import { SiteApiService } from '../core/services/site-api.service';
   selector: 'app-content-page',
   standalone: true,
   imports: [AsyncPipe, NgFor, NgIf, RouterLink, MatCardModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ng-container *ngIf="page$ | async as page">
       <section class="hero-card">
@@ -39,7 +40,11 @@ import { SiteApiService } from '../core/services/site-api.service';
         </div>
 
         <div class="card-grid">
-          <a class="media-card-link" *ngFor="let childPage of page.childPages" [routerLink]="childPage.route">
+          <a
+            class="media-card-link"
+            *ngFor="let childPage of page.childPages"
+            [routerLink]="childPage.route"
+          >
             <mat-card class="content-card">
               <mat-card-header>
                 <mat-card-title>{{ childPage.title }}</mat-card-title>
@@ -52,7 +57,7 @@ import { SiteApiService } from '../core/services/site-api.service';
         </div>
       </section>
     </ng-container>
-  `
+  `,
 })
 export class ContentPageComponent {
   private readonly route = inject(ActivatedRoute);
@@ -61,10 +66,8 @@ export class ContentPageComponent {
   protected readonly page$ = this.route.data.pipe(
     map((data) => data['slug'] as string),
     switchMap((fallbackSlug) =>
-      this.route.paramMap.pipe(
-        map((params) => params.get('slug') ?? fallbackSlug)
-      )
+      this.route.paramMap.pipe(map((params) => params.get('slug') ?? fallbackSlug)),
     ),
-    switchMap((slug) => this.siteApi.getPage(slug))
+    switchMap((slug) => this.siteApi.getPage(slug)),
   );
 }

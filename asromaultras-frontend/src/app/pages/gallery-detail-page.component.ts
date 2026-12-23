@@ -1,5 +1,5 @@
 import { AsyncPipe, NgFor, NgIf } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { switchMap } from 'rxjs';
@@ -9,6 +9,7 @@ import { SiteApiService } from '../core/services/site-api.service';
   selector: 'app-gallery-detail-page',
   standalone: true,
   imports: [AsyncPipe, NgFor, NgIf, MatCardModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ng-container *ngIf="gallery$ | async as gallery">
       <section class="hero-card hero-grid">
@@ -34,13 +35,13 @@ import { SiteApiService } from '../core/services/site-api.service';
         </mat-card>
       </section>
     </ng-container>
-  `
+  `,
 })
 export class GalleryDetailPageComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly siteApi = inject(SiteApiService);
 
   protected readonly gallery$ = this.route.paramMap.pipe(
-    switchMap((params) => this.siteApi.getGallery(params.get('slug') ?? ''))
+    switchMap((params) => this.siteApi.getGallery(params.get('slug') ?? '')),
   );
 }
