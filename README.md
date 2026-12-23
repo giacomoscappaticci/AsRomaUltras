@@ -32,6 +32,14 @@ URL sviluppo previsti:
 - `http://localhost:5199`
 - `https://localhost:7299`
 
+Swagger UI e disponibile in ambiente `Development`:
+
+- [Swagger HTTPS](https://localhost:7299/swagger)
+- [Swagger HTTP](http://localhost:5199/swagger)
+- [Documento OpenAPI JSON](https://localhost:7299/openapi/v1.json)
+
+Avviando il backend da Visual Studio, il profilo apre direttamente Swagger. Per provare un endpoint, espanderlo, selezionare **Try it out**, compilare gli eventuali parametri o il body JSON e premere **Execute**. Le richieste vengono eseguite sulle API e possono salvare dati nel database di sviluppo, ad esempio per contatti e guestbook.
+
 ### Frontend
 
 Requisiti: Node.js `^22.22.3 || ^24.15.0 || ^26.0.0` e npm. Il frontend usa Angular CLI 22.3.2 e TypeScript 6.0.3. Dettagli e comandi di verifica nel [README del frontend](asromaultras-frontend/README.md).

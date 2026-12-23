@@ -23,6 +23,11 @@ await app.Services.InitialiseDatabaseAsync(app.Configuration);
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "AS Roma Ultras API v1");
+        options.DocumentTitle = "AS Roma Ultras API - Swagger";
+    });
 }
 
 app.UseHttpsRedirection();
