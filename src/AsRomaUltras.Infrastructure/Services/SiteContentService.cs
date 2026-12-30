@@ -10,8 +10,8 @@ public sealed class SiteContentService(AppDbContext dbContext) : ISiteContentSer
 {
     public Task<SiteConfigDto> GetSiteConfigAsync(CancellationToken cancellationToken) =>
         Task.FromResult(new SiteConfigDto(
-            "AS Roma Ultras Archive",
-            "Struttura fedele all'originale, esperienza frontend modernizzata.",
+            "AS Roma Ultras",
+            "La storia della Roma e del tifo giallorosso",
             "#4E0F18",
             "#681722",
             "#C7A24A",
