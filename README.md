@@ -16,6 +16,8 @@ tests/
 asromaultras-frontend/         frontend Angular standalone + Angular Material
 ```
 
+I documenti di lavoro personali elencati nel `.gitignore` sono esclusi dal versionamento.
+
 ## Come avviare backend e frontend
 
 ### Backend
@@ -90,6 +92,10 @@ Questa base e volutamente semplice. Sono mockati ma gia persistiti o strutturati
 Non c'e business logic complessa. L'obiettivo e una base navigabile, estendibile e coerente.
 
 ## Dove sostituire placeholder, immagini e loghi
+
+Loghi, icone e immagini fisse possono restare in `asromaultras-frontend/public/assets/`. L'archivio fotografico avra come destinazione **Aruba**, condivisa da sito e futura app mobile tramite il backend .NET. Il servizio preciso (Object Storage S3 o spazio dell'hosting) deve ancora essere confermato prima di implementare il connettore.
+
+Per lo sviluppo iniziale sono previste 5-10 foto di prova. Attualmente le gallerie usano URL e segnaposto locali: l'integrazione con lo storage Aruba non e ancora attiva.
 
 Placeholder frontend locali:
 
