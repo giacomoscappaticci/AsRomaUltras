@@ -16,6 +16,10 @@ asromaultras-frontend/dist/
 *.log
 *.err
 
+# Documenti di lavoro locali
+/riassunto e todo as roma ultras.txt
+/struttura progetto.odt
+
 # OS
 Thumbs.db
 Desktop.ini
